@@ -1,0 +1,263 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+#app{font-family:var(--font-sans);background:#0f0f0f;color:#fff;min-height:100vh;border-radius:var(--border-radius-lg);overflow:hidden}
+header{background:#141414;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid #222}
+.logo{color:#00d4ff;font-size:20px;font-weight:500}
+.header-right{display:flex;gap:10px;align-items:center}
+.btn{padding:8px 16px;border:0.5px solid #00d4ff;border-radius:var(--border-radius-md);background:transparent;color:#00d4ff;font-size:13px;font-weight:500;cursor:pointer;transition:0.2s}
+.btn:hover{background:#00d4ff22}
+.btn-solid{background:#00d4ff;color:#000;border-color:#00d4ff}
+.btn-solid:hover{background:#00bbdd}
+.container{padding:20px 24px}
+.search-bar{display:flex;gap:10px;margin-bottom:22px}
+.search-bar input{flex:1;padding:10px 14px;background:#1c1c1c;border:0.5px solid #333;border-radius:var(--border-radius-md);color:#fff;font-size:14px;font-family:var(--font-sans)}
+.search-bar input::placeholder{color:#555}
+.search-bar input:focus{outline:none;border-color:#00d4ff44}
+.genre-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pill{padding:6px 14px;border-radius:20px;border:0.5px solid #333;background:#1c1c1c;color:#aaa;font-size:12px;cursor:pointer;transition:0.2s}
+.pill:hover,.pill.active{background:#00d4ff22;border-color:#00d4ff;color:#00d4ff}
+.section-title{font-size:16px;font-weight:500;margin-bottom:14px;color:#eee}
+.cards{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.card{background:#1c1c1c;border-radius:var(--border-radius-lg);overflow:hidden;width:160px;border:0.5px solid #2a2a2a;transition:0.25s;cursor:pointer;position:relative}
+.card:hover{border-color:#00d4ff44;transform:translateY(-3px)}
+.card-thumb{width:100%;height:200px;background:#252525;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.card-badge{position:absolute;top:8px;right:8px;background:#00d4ff;color:#000;font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px}
+.card-body{padding:10px}
+.card-title{font-size:13px;font-weight:500;color:#eee;margin-bottom:4px}
+.card-meta{font-size:11px;color:#666}
+.card-genres{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.card-genre-tag{font-size:10px;background:#252525;color:#888;padding:2px 6px;border-radius:4px}
+.ai-panel{background:#141414;border:0.5px solid #222;border-radius:var(--border-radius-lg);padding:18px;margin-bottom:24px}
+.ai-panel h3{color:#00d4ff;font-size:15px;font-weight:500;margin-bottom:8px}
+.ai-input-row{display:flex;gap:10px}
+.ai-input-row input{flex:1;padding:10px 14px;background:#1c1c1c;border:0.5px solid #333;border-radius:var(--border-radius-md);color:#fff;font-size:13px;font-family:var(--font-sans)}
+.ai-input-row input:focus{outline:none;border-color:#00d4ff44}
+.ai-output{margin-top:14px;font-size:13px;color:#ccc;line-height:1.7;min-height:0;white-space:pre-wrap}
+.ai-thinking{color:#555;font-style:italic}
+.trending-tag{display:inline-block;background:#ff4d4d22;color:#ff6b6b;border:0.5px solid #ff6b6b44;border-radius:10px;font-size:11px;padding:2px 8px;margin-right:6px}
+.watch-list-btn{font-size:11px;background:#252525;color:#aaa;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;margin-top:6px;width:100%}
+.watch-list-btn:hover,.watch-list-btn.added{background:#00d4ff22;color:#00d4ff}
+.premium-banner{background:linear-gradient(135deg,#141414,#1a1a2e);border:0.5px solid #00d4ff33;border-radius:var(--border-radius-lg);padding:20px;text-align:center;margin-bottom:24px}
+.premium-banner h2{color:#00d4ff;font-size:17px;font-weight:500;margin-bottom:8px}
+.premium-banner p{color:#888;font-size:13px;margin-bottom:14px}
+.modal-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:flex;align-items:flex-start;justify-content:center;z-index:100;padding:30px 20px;border-radius:var(--border-radius-lg);overflow-y:auto}
+.modal{background:#141414;border:0.5px solid #333;border-radius:var(--border-radius-lg);padding:24px;width:100%;max-width:480px;position:relative}
+.modal h2{color:#00d4ff;font-size:16px;font-weight:500;margin-bottom:16px}
+.modal label{font-size:12px;color:#888;display:block;margin-bottom:4px;margin-top:12px}
+.modal input{width:100%;padding:9px 12px;background:#1c1c1c;border:0.5px solid #333;border-radius:var(--border-radius-md);color:#fff;font-size:13px;font-family:var(--font-sans)}
+.modal input:focus{outline:none;border-color:#00d4ff44}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;color:#666;font-size:20px;cursor:pointer;line-height:1}
+.modal-close:hover{color:#fff}
+.mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.mood-btn{padding:8px;background:#1c1c1c;border:0.5px solid #2a2a2a;border-radius:var(--border-radius-md);color:#aaa;font-size:12px;cursor:pointer;text-align:center;transition:0.2s}
+.mood-btn:hover,.mood-btn.sel{background:#00d4ff22;border-color:#00d4ff;color:#00d4ff}
+footer{background:#141414;padding:12px 24px;text-align:center;font-size:12px;color:#444;border-top:0.5px solid #222}
+.watchlist-count{background:#00d4ff;color:#000;border-radius:10px;font-size:10px;padding:1px 6px;margin-left:4px;font-weight:500}
+</style>
+
+<div id="app" style="position:relative">
+<header>
+  <div class="logo">SmartFlix AI</div>
+  <div class="header-right">
+    <span id="wl-indicator" style="font-size:12px;color:#888">Watchlist <span class="watchlist-count" id="wl-count">0</span></span>
+    <button class="btn" onclick="openModal('watchlist')">My List</button>
+    <button class="btn btn-solid" onclick="openModal('login')">Sign In</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Search movies, shows, genres..." onkeydown="if(event.key==='Enter')doSearch()"/>
+    <button class="btn btn-solid" onclick="doSearch()">AI Search</button>
+  </div>
+
+  <div class="genre-pills" id="genre-pills"></div>
+
+  <div class="ai-panel">
+    <h3>AI Recommendation Engine</h3>
+    <div class="ai-input-row">
+      <input type="text" id="ai-prompt" placeholder="e.g. I want something thrilling with a twist ending..." onkeydown="if(event.key==='Enter')getAIRec()"/>
+      <button class="btn btn-solid" onclick="getAIRec()">Ask AI</button>
+    </div>
+    <div class="ai-output" id="ai-output"></div>
+  </div>
+
+  <div class="section-title"><span class="trending-tag">LIVE</span>Trending Now</div>
+  <div class="cards" id="trending-cards"></div>
+
+  <div class="section-title">Recommended For You</div>
+  <div class="cards" id="rec-cards"></div>
+
+  <div class="premium-banner">
+    <h2>Unlock Premium AI</h2>
+    <p>Get hyper-personalized picks, mood-based discovery, and zero ads</p>
+    <button class="btn btn-solid" onclick="openModal('premium')">Upgrade — Free Trial</button>
+  </div>
+
+</div>
+
+<footer>© 2026 SmartFlix · Powered by Claude AI · No server required</footer>
+
+<div id="modal-overlay" class="modal-overlay" style="display:none">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+</div>
+
+<script>
+const GENRES=['Action','Comedy','Drama','Sci-Fi','Horror','Romance','Thriller','Documentary','Animation','Fantasy'];
+const CONTENT=[
+  {id:1,title:'Neon Horizon',genre:'Sci-Fi',year:2025,rating:'8.4',emoji:'🌌',trending:true},
+  {id:2,title:'The Last Laugh',genre:'Comedy',year:2025,rating:'7.9',emoji:'😂',trending:true},
+  {id:3,title:'Dark Waters',genre:'Thriller',year:2024,rating:'8.1',emoji:'🌊',trending:true},
+  {id:4,title:'Steel Hearts',genre:'Action',year:2025,rating:'7.7',emoji:'⚔️',trending:true},
+  {id:5,title:'Bloom',genre:'Romance',year:2025,rating:'8.0',emoji:'🌸',trending:false},
+  {id:6,title:'Phantom Circuit',genre:'Horror',year:2025,rating:'7.5',emoji:'👻',trending:false},
+  {id:7,title:'Echo Chamber',genre:'Drama',year:2024,rating:'8.6',emoji:'🎭',trending:false},
+  {id:8,title:'Wild Algorithm',genre:'Documentary',year:2025,rating:'8.2',emoji:'🔬',trending:false},
+  {id:9,title:'Starfall',genre:'Fantasy',year:2025,rating:'7.8',emoji:'✨',trending:false},
+  {id:10,title:'Glitch',genre:'Animation',year:2025,rating:'8.3',emoji:'🎨',trending:false},
+];
+let watchlist=[];
+let activeGenre='All';
+
+function renderPills(){
+  const c=document.getElementById('genre-pills');
+  ['All',...GENRES].forEach(g=>{
+    const p=document.createElement('span');
+    p.className='pill'+(g===activeGenre?' active':'');
+    p.textContent=g;
+    p.onclick=()=>{activeGenre=g;renderPills();renderCards();};
+    c.appendChild(p);
+  });
+}
+
+function filtered(list){
+  if(activeGenre==='All')return list;
+  return list.filter(c=>c.genre===activeGenre);
+}
+
+function makeCard(item){
+  const d=document.createElement('div');
+  d.className='card';
+  const inWL=watchlist.includes(item.id);
+  d.innerHTML=`<div class="card-thumb">${item.emoji}${item.trending?'<span class="card-badge">HOT</span>':''}</div>
+  <div class="card-body">
+    <div class="card-title">${item.title}</div>
+    <div class="card-meta">${item.genre} · ${item.year} · ⭐${item.rating}</div>
+    <button class="watch-list-btn${inWL?' added':''}" onclick="toggleWL(${item.id},this)">${inWL?'✓ In Watchlist':'+ Watchlist'}</button>
+  </div>`;
+  d.onclick=e=>{if(!e.target.classList.contains('watch-list-btn'))openDetail(item);};
+  return d;
+}
+
+function renderCards(){
+  const tc=document.getElementById('trending-cards');
+  const rc=document.getElementById('rec-cards');
+  tc.innerHTML='';rc.innerHTML='';
+  filtered(CONTENT.filter(c=>c.trending)).forEach(i=>tc.appendChild(makeCard(i)));
+  filtered(CONTENT.filter(c=>!c.trending)).forEach(i=>rc.appendChild(makeCard(i)));
+}
+
+function toggleWL(id,btn){
+  if(watchlist.includes(id)){watchlist=watchlist.filter(x=>x!==id);btn.textContent='+ Watchlist';btn.classList.remove('added');}
+  else{watchlist.push(id);btn.textContent='✓ In Watchlist';btn.classList.add('added');}
+  document.getElementById('wl-count').textContent=watchlist.length;
+}
+
+async function getAIRec(){
+  const prompt=document.getElementById('ai-prompt').value.trim();
+  if(!prompt)return;
+  const out=document.getElementById('ai-output');
+  out.innerHTML='<span class="ai-thinking">Thinking...</span>';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',max_tokens:500,
+      system:`You are SmartFlix, an AI movie and TV show recommendation assistant. When a user describes what they want to watch, give 3-4 specific movie/show recommendations with brief reasons. Be concise, enthusiastic, and conversational. Format: "🎬 Title (Year) — One line reason." then a brief overall summary.`,
+      messages:[{role:'user',content:prompt}]
+    })});
+    const data=await res.json();
+    out.textContent=data.content?.[0]?.text||'No response received.';
+  }catch(e){out.textContent='AI unavailable. Try again later.';}
+}
+
+async function doSearch(){
+  const q=document.getElementById('search-input').value.trim();
+  if(!q)return;
+  const out=document.getElementById('ai-output');
+  document.getElementById('ai-prompt').value=`Find me: ${q}`;
+  out.innerHTML='<span class="ai-thinking">Searching with AI...</span>';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',max_tokens:400,
+      system:`You are SmartFlix AI search. When a user searches for content, give 3 relevant movie or show recommendations matching their query. Be brief and direct. Format: "🎬 Title (Year) — Reason it matches."`,
+      messages:[{role:'user',content:`Search query: "${q}"`}]
+    })});
+    const data=await res.json();
+    out.textContent=data.content?.[0]?.text||'No results.';
+    document.getElementById('search-input').value='';
+  }catch(e){out.textContent='Search unavailable.';}
+}
+
+function openDetail(item){
+  document.getElementById('modal-content').innerHTML=`
+    <div style="text-align:center;font-size:64px;margin-bottom:16px">${item.emoji}</div>
+    <h2 style="text-align:center">${item.title}</h2>
+    <p style="text-align:center;color:#666;font-size:13px;margin-bottom:18px">${item.genre} · ${item.year} · ⭐ ${item.rating}/10</p>
+    <div id="detail-ai" style="font-size:13px;color:#aaa;line-height:1.7;margin-bottom:16px"><span class="ai-thinking">Loading AI summary...</span></div>
+    <button class="btn btn-solid" style="width:100%" onclick="toggleWL(${item.id},this)">${watchlist.includes(item.id)?'✓ In Watchlist':'+ Add to Watchlist'}</button>
+  `;
+  document.getElementById('modal-overlay').style.display='flex';
+  fetchDetailAI(item);
+}
+
+async function fetchDetailAI(item){
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',max_tokens:200,
+      system:'You are SmartFlix AI. Write a 2-3 sentence compelling description for a movie or show. Sound like a movie critic. Be engaging.',
+      messages:[{role:'user',content:`Write a description for: "${item.title}" — Genre: ${item.genre}, Year: ${item.year}`}]
+    })});
+    const data=await res.json();
+    const el=document.getElementById('detail-ai');
+    if(el)el.textContent=data.content?.[0]?.text||'No description available.';
+  }catch(e){const el=document.getElementById('detail-ai');if(el)el.textContent='Description unavailable.';}
+}
+
+function openModal(type){
+  const c=document.getElementById('modal-content');
+  if(type==='login'){
+    c.innerHTML=`<h2>Sign In to SmartFlix</h2>
+    <label>Email</label><input type="email" placeholder="you@email.com" style="margin-bottom:10px"/>
+    <label>Password</label><input type="password" placeholder="••••••••" style="margin-bottom:16px"/>
+    <button class="btn btn-solid" style="width:100%;margin-bottom:8px" onclick="closeModal()">Sign In</button>
+    <button class="btn" style="width:100%" onclick="closeModal()">Continue with Google</button>
+    <p style="color:#555;font-size:11px;text-align:center;margin-top:12px">Demo only — no data sent</p>`;
+  } else if(type==='premium'){
+    c.innerHTML=`<h2>SmartFlix Premium</h2>
+    <div style="display:grid;gap:10px;margin-bottom:18px">
+      ${['AI mood-based discovery','Hyper-personalized picks','Ad-free experience','Offline watchlist','4K streaming'].map(f=>`<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#ccc"><span style="color:#00d4ff">✓</span>${f}</div>`).join('')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="border:0.5px solid #333;border-radius:var(--border-radius-md);padding:12px;text-align:center"><div style="font-size:18px;font-weight:500;color:#00d4ff">₹149</div><div style="font-size:11px;color:#666">per month</div></div>
+      <div style="border:2px solid #00d4ff;border-radius:var(--border-radius-md);padding:12px;text-align:center;position:relative"><div style="font-size:18px;font-weight:500;color:#00d4ff">₹999</div><div style="font-size:11px;color:#666">per year</div><div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#00d4ff;color:#000;font-size:9px;padding:2px 6px;border-radius:8px;white-space:nowrap">SAVE 44%</div></div>
+    </div>
+    <button class="btn btn-solid" style="width:100%" onclick="closeModal()">Start Free Trial</button>`;
+  } else if(type==='watchlist'){
+    const items=CONTENT.filter(c=>watchlist.includes(c.id));
+    c.innerHTML=`<h2>My Watchlist (${items.length})</h2>${items.length===0?'<p style="color:#555;font-size:13px;margin-top:12px">Nothing added yet. Browse and add content!</p>':items.map(i=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid #222"><span style="font-size:24px">${i.emoji}</span><div><div style="font-size:13px;font-weight:500">${i.title}</div><div style="font-size:11px;color:#666">${i.genre} · ${i.year}</div></div></div>`).join('')}`;
+  }
+  document.getElementById('modal-overlay').style.display='flex';
+}
+
+function closeModal(){document.getElementById('modal-overlay').style.display='none';}
+
+document.getElementById('modal-overlay').onclick=function(e){if(e.target===this)closeModal();};
+
+renderPills();
+renderCards();
+</script>
